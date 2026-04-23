@@ -1,0 +1,138 @@
+/* public/styles.css - simple responsive styling */
+:root{
+  --bg:#f7f6fb;
+  --card:#ffffff;
+  --accent:#ff6b6b;
+  --muted:#6b7280;
+  --shadow: 0 6px 18px rgba(16,24,40,0.06);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(180deg,var(--bg),#fff);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+}
+
+.container{
+  width:100%;
+  max-width:1000px;
+}
+
+.card{
+  background:var(--card);
+  border-radius:12px;
+  padding:18px;
+  box-shadow:var(--shadow);
+}
+
+.hidden{display:none}
+
+input[type="text"], input[type="password"], input[type="email"]{
+  width:100%;
+  padding:10px 12px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #e6e9ef;
+  font-size:15px;
+}
+
+label{
+  display:block;
+  margin-bottom:10px;
+  font-size:14px;
+}
+
+.row{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  margin-top:10px;
+}
+
+button{
+  background:var(--accent);
+  color:white;
+  border:none;
+  padding:10px 14px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+button.link{
+  background:transparent;
+  color:var(--muted);
+  padding:6px 10px;
+  border-radius:8px;
+}
+
+.result{margin-top:12px; padding:10px; background:#fbfbff; border-radius:8px; font-size:14px}
+.result.error{color:#9b2c2c; background:#fff5f5}
+
+.small{font-size:13px}
+.tiny{font-size:12px}
+.muted{color:var(--muted)}
+
+.chat-card{
+  display:flex;
+  flex-direction:column;
+  height:70vh;
+  padding:12px;
+}
+
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding-bottom:8px;
+  border-bottom:1px solid #f1f1f4;
+}
+
+.messages{
+  flex:1;
+  overflow:auto;
+  padding:12px;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+
+.msg{font-size:14px}
+
+.system{
+  text-align:center;
+  color:var(--muted);
+  font-size:13px;
+}
+
+.bubble{
+  background:#f3f6ff;
+  padding:8px 10px;
+  border-radius:8px;
+  max-width:80%;
+}
+
+.from{font-weight:700; margin-bottom:6px}
+.text{white-space:pre-wrap}
+
+.msg-form{
+  display:flex;
+  gap:8px;
+  padding-top:8px;
+  border-top:1px solid #f1f1f4;
+  margin-top:8px;
+}
+
+.msg-form input{flex:1; padding:10px 12px; border-radius:10px; border:1px solid #e6e9ef}
+.msg-form button{padding:10px 14px; border-radius:10px}
+
+@media (max-width:600px){
+  .chat-card{height:78vh}
+  .container{padding:8px}
+}

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Private Two-Person Chat</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div id="screen-create" class="card">
+      <h1>Start a private chat</h1>
+      <p>Set a password (share the link + password with your friend).</p>
+      <label>Display name
+        <input id="create-name" placeholder="Your name" />
+      </label>
+      <label>Password (required)
+        <input id="create-password" type="password" placeholder="Choose a password" />
+      </label>
+      <div class="row">
+        <button id="btn-create">Create room</button>
+        <button id="btn-go-join" class="link">Join an existing room</button>
+      </div>
+      <div id="create-result" class="result" style="display:none;"></div>
+    </div>
+
+    <div id="screen-join" class="card hidden">
+      <h1>Join a room</h1>
+      <label>Room ID
+        <input id="join-room" placeholder="Paste room id from friend" />
+      </label>
+      <label>Display name
+        <input id="join-name" placeholder="Your name" />
+      </label>
+      <label>Password
+        <input id="join-password" type="password" placeholder="Password given by friend" />
+      </label>
+      <div class="row">
+        <button id="btn-join">Join</button>
+        <button id="btn-back-create" class="link">Back</button>
+      </div>
+      <div id="join-error" class="result error" style="display:none;"></div>
+    </div>
+
+    <div id="screen-chat" class="card hidden chat-card">
+      <header>
+        <div>
+          <strong id="room-title">Room</strong>
+          <div id="presence" class="tiny">0 people</div>
+        </div>
+        <div><button id="btn-leave" class="link">Leave</button></div>
+      </header>
+
+      <section id="messages" class="messages" aria-live="polite"></section>
+
+      <div id="typing-indicator" class="tiny muted"></div>
+
+      <form id="form-message" class="msg-form">
+        <input id="input-message" autocomplete="off" placeholder="Type a message..." />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/client.js"></script>
+</body>
+</html>
